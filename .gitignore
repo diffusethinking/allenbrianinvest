@@ -4,3 +4,11 @@
 # Large media (keep locally; use YouTube or another host for sharing)
 *.mp4
 *.MP4
+
+# Local transcription env (ffmpeg via Homebrew)
+.venv/
+__pycache__/
+*.wav
+episodes/**/*.asr*.srt
+episodes/**/*.srt.bak
+episodes/**/transcribe*.log

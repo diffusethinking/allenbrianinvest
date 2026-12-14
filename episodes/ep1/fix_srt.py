@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """One-off helper to rebuild ep1.srt from paired EN/CN tracks."""
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from glossary import apply_glossary  # noqa: E402
 
 SRT_PATH = Path(__file__).with_name("ep1.srt")
 
@@ -27,129 +31,6 @@ def apply_rules(text: str, rules: list[tuple[str, str]]) -> str:
         text = text.replace(old, new)
     return text
 
-
-CN_RULES: list[tuple[str, str]] = [
-    ("Alan and Bryan", "Allen and Brian"),
-    ("Alan", "Allen"),
-    ("老酒菜", "老韭菜"),
-    ("投机日制", "投机日记"),
-    ("美谷", "美股"),
-    ("彭丹那", "pandemic 那会儿"),
-    ("从从崩盘那会儿", "pandemic 那会儿"),
-    ("从从pandemic", "从 pandemic"),
-    ("a股内科", "A股市场"),
-    ("加入的a股内科", "进的A股市场"),
-    ("雄狮", "熊市"),
-    ("熊事", "熊市"),
-    ("投机日记OK", "日记，OK"),
-    ("我的manage跟我", "我的 manager 跟我"),
-    ("乙太坊", "以太坊"),
-    ("b券", "币圈"),
-    ("b圈", "币圈"),
-    ("NVD的这项皇", "NVDA这些东西"),
-    ("NV点", "NVDA"),
-    ("艾伦", "Allen"),
-    ("认识了Allen", "认识了Allen"),
-    ("爱人", "Allen"),
-    ("比佛大", "笔伐吧"),
-    ("比佛这个讲", "笔伐着讲"),
-    ("薄荷频道", "本频道"),
-    ("真实期", "真实系"),
-    ("我们的一个WL", "我们的一个 vlog"),
-    ("80周年纪", "80周岁"),
-    ("明天市长是爹", "明天市场是涨还是跌"),
-    ("未来市长是爹", "未来市场是涨还是跌"),
-    ("美美股", "美股"),
-    ("psych rate", "market cycle"),
-    ("tyconic analyst", "technical analyst"),
-    ("度点", "笃定点"),
-    ("憨薄", "臣服"),
-    ("机构的韭菜们", "机构也是韭菜"),
-    ("眉骨", "美股"),
-    ("巴菲特", "巴菲特"),
-    ("Casious arc arc ARC房ARC房地产RKK RK答对", "比如说桥水、ARK这些"),
-    ("traitors", "Treasuries"),
-    ("tragger", "Treasury"),
-    ("投诉机器", "主动型基金"),
-    ("市长", "市场"),
-    ("消的害", "高卖低买的害处"),
-    ("童节", "风险"),
-    ("share square", "screen share"),
-    ("唱个500", "看标普500"),
-    ("涛哥", "讨个"),
-    ("每个周围错了", "每个人都不一样"),
-    ("孙耀武一直代表", "只能代表自己"),
-    ("盘单MAG", "波段低点 MAG7"),
-    ("美联主加戏导播的西红柿", "美联储加息导播的楔形"),
-    ("美联主加戏", "美联储加息"),
-    ("本科问题", "Ben Carlson"),
-    ("本科问", "Ben Carlson"),
-    ("最牛逼", "厉害"),
-    ("标在q负", "标普转负"),
-    ("标也是那么耶吗meter", "也是泥潭"),
-    ("阿富汗", "贸易冲突"),
-    ("fintac", "fintech"),
-    ("square people", "Squawk Box"),
-    ("加薪", "加息"),
-    ("本联储", "美联储"),
-    ("污", "无"),
-    ("沃尔斯", "Wall Street"),
-    ("Treacher", "Treasury"),
-    ("标古版", "标普"),
-    ("迈克萨奥", "Meta"),
-    ("殷伟达", "英伟达"),
-    ("硬化投资包", "资本开支"),
-    ("营收运算", "营收预测"),
-    ("开flow", "现金流"),
-    ("绝公公司", "决策"),
-    ("红光面", "宏观面"),
-    ("七八44", "7%到8%"),
-    ("wire Ana", "wildcard"),
-    ("Gayman", "Goldman"),
-    ("b法", "V 型反弹"),
-    ("千三", "六千三"),
-    ("瑞赛生", "圣诞 rally"),
-    ("扭听弦", "流动性"),
-    ("菲菲纳希", "斐波那契"),
-    ("周邪", "周线"),
-    ("阴险", "阴线"),
-    ("五年军线", "五年均线"),
-    ("五年金线", "五年均线"),
-    ("五年正五年军线", "五年均线"),
-    ("摩尔沟", "盲摸"),
-    ("跌脱9,300", "跌穿6,300"),
-    ("非新则主义LED市场", "非线性下跌"),
-    ("b d c", "BTC"),
-    ("BDC", "BTC"),
-    ("定权", "定价"),
-    ("谭大明", "疫情那几年"),
-    ("20一年都是", "2020年开始都是"),
-    ("6,3006,0002", "6,300到6,200"),
-    ("6,3006,400", "6,300到6,400"),
-    ("翻床", "翻车"),
-    ("长期同城", "长期持有"),
-    ("巴尔街", "华尔街"),
-    ("玩k", "玩股"),
-    ("棒送SPI", "买 SPY"),
-    ("暖心", "年迈"),
-    ("伊朗战争很有可能在2029年", "伊朗局势很可能拖到2028大选后"),
-    ("对我是爱了然后呃", "对，我是 Allen，呃，"),
-    ("老韭菜品的投", "老韭菜投机"),
-    ("back to bread", "回到 Brian"),
-    ("但至少可以摆的deep", "但至少可以 buy the dip"),
-    ("但至少可以把仓位摆深一点", "但至少可以 buy the dip"),
-    ("流逝中", "牛市中"),
-    ("周期的流逝中", "周期的牛市中"),
-    ("掰得低", "buy the dip"),
-    ("0124到161664", "6124 一路跌到 1664"),
-    ("06年加加入的A股市场", "06 年加入的 A 股市场"),
-    ("本科问也是", "Ben Carlson 也是"),
-    ("他说跌到到1,300", "他说跌到 6,300"),
-    ("明年会以上亿到", "明年会上移到了"),
-    ("涨涨的也很快", "要涨涨得也很快"),
-    ("放d d啊", ""),
-    ("当高啲诶送边个歌", ""),
-]
 
 EN_RULES: list[tuple[str, str]] = [
     ("Alan and Bryan", "Allen and Brian"),
@@ -410,8 +291,14 @@ EN_OVERRIDES: dict[int, str] = {
 
 
 def fix_chinese(text: str) -> str:
-    text = apply_rules(text, CN_RULES)
-    return text.strip()
+    text = apply_glossary(text)
+    text = apply_rules(text, CN_RULES_LEGACY)
+    return text.replace("managerr", "manager").strip()
+
+
+CN_RULES_LEGACY: list[tuple[str, str]] = [
+    # Prefer editing episodes/glossary.py for new fixes.
+]
 
 
 def fix_english(text: str, cue: int, chinese: str) -> str:

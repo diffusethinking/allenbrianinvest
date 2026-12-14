@@ -17,6 +17,16 @@ from pathlib import Path
 
 import numpy as np
 
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT / "episodes") not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT / "episodes"))
+try:
+    from glossary import WHISPER_INITIAL_PROMPT as _DEFAULT_PROMPT
+except ImportError:
+    _DEFAULT_PROMPT = (
+        "Allen and Brian，老韭菜投机日记，美股，比特币，buy the dip，pandemic。"
+    )
+
 
 def _cuda_available() -> bool:
     try:
@@ -124,10 +134,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--prompt",
-        default=(
-            "Allen and Brian，老韭菜投机日记，美股，比特币，以太坊，NVDA，"
-            "标普500，美联储，buy the dip，pandemic，COVID。"
-        ),
+        default=_DEFAULT_PROMPT,
         help="Initial prompt to bias recognition (names and jargon)",
     )
     args = parser.parse_args()

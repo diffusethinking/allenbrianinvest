@@ -32,29 +32,6 @@ LEGACY_COVERAGE_SKIP = 0.45
 INTRO_SKIP_INDICES = {12, 13}
 INTRO_MAX_INDEX = 17
 
-ASR_EXTRA_RULES: list[tuple[str, str]] = [
-    ("Alan & Brian", "Allen and Brian"),
-    ("老韭菜们的投机日记", "老韭菜投机日记"),
-    ("对,我是Alan", "对，我是 Allen"),
-    ("对,我是Allen", "对，我是 Allen"),
-    ("A股那一科", "A股市场"),
-    ("从204到164", "从 6124 到 1664"),
-    ("美股重来", "美股来了"),
-    ("熊市中期", "熊市周期"),
-    ("JSON HUANG", "黄仁勋"),
-    ("NVIDIA的JSON HUANG", "NVDA，黄仁勋"),
-    ("好好的研究了一下", "好好研究了一下"),
-    ("币圈这个。", "币圈 MV 无所谓。"),
-    ("A股那一课时候", "A股市场的时候"),
-    ("A股那一课", "A股市场"),
-    ("从124到164", "从 6124 到 1664"),
-    ("老韭菜的投机日记", "老韭菜投机日记"),
-    ("对 我是Allen", "对，我是 Allen"),
-    ("流逝中", "牛市中"),
-    ("周期的流逝中", "周期的牛市中"),
-    ("掰得低", "buy the dip"),
-]
-
 
 def ts(timestr: str) -> float:
     timestr = timestr.strip().replace(".", ",")
@@ -86,12 +63,6 @@ def parse_blocks_timed(path: Path) -> list[dict]:
     return blocks
 
 
-def apply_extra_rules(text: str) -> str:
-    for old, new in ASR_EXTRA_RULES:
-        text = text.replace(old, new)
-    return text
-
-
 def is_hallucination(text: str) -> bool:
     if text.count("一个月之后所有机构预测100") >= 2:
         return True
@@ -118,10 +89,7 @@ def trim_hallucination_tail(text: str) -> str:
 
 
 def fix_asr_chinese(text: str) -> str:
-    text = trim_hallucination_tail(text)
-    text = apply_extra_rules(text)
-    text = fix_chinese(text)
-    return text.replace("managerr", "manager").strip()
+    return fix_chinese(trim_hallucination_tail(text))
 
 
 def covered_fraction(t0: float, t1: float, ranges: list[tuple[float, float]]) -> float:

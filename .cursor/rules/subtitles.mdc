@@ -1,0 +1,26 @@
+---
+description: Allen & Brian episode subtitles — Whisper, glossary, manual review
+globs: episodes/**/*.srt,episodes/glossary.py,scripts/transcribe.py,scripts/rebuild_srt_from_asr.py
+alwaysApply: false
+---
+
+# Episode subtitles
+
+**Names:** Allen (not Alan), Brian (not Bryan). Channel: 老韭菜投机日记.
+
+**Canonical file per episode:** `episodes/epN/epN.srt` (Chinese-only for now). After manual edits, do not run `rebuild_srt_from_asr.py` without a backup.
+
+**Glossary (reuse on every episode):** `episodes/glossary.py` + docs in `episodes/GLOSSARY.md`. New recurring fixes → add tuples there (longer phrases first).
+
+**Ep1-style pipeline:**
+
+1. `brew install ffmpeg` once; `.venv/bin/pip install -r requirements-transcribe.txt`
+2. Transcribe (Apple Silicon uses MPS by default):  
+   `.venv/bin/python scripts/transcribe.py episodes/epN/*.mp4 -o episodes/epN/epN.asr.srt`
+3. Ep1 hybrid only: keep `epN.asr.cpu.srt` for intro if needed; `python3 scripts/rebuild_srt_from_asr.py` (configure paths for epN when generalized)
+4. Manual edit `epN.srt`
+5. Port patterns to `glossary.py` before committing
+
+**Whisper:** `condition_on_previous_text` off; prompt from `glossary.WHISPER_INITIAL_PROMPT`. Watch for repetition hallucinations; trim or legacy-fill.
+
+**Common ASR fixes:** pandemic not 崩盘; 牛市 not 流逝; buy the dip; Ben Cowen; Treasury/SPY/Squeeze; macro not markle; 五年均线; Fibonacci.

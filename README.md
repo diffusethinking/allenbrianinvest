@@ -24,4 +24,6 @@ Backup of the prior `ep1.srt` is saved as `episodes/ep1/ep1.srt.bak`.
 
 Rebuild uses **CPU ASR for the first ~2 minutes** (`ep1.asr.cpu.srt`, longer cues) and **MPS ASR for the rest** (`ep1.asr.srt`). Keep both files after transcribing.
 
+Post-Whisper and manual-review replacements live in [`episodes/glossary.py`](episodes/glossary.py) — see [`episodes/GLOSSARY.md`](episodes/GLOSSARY.md).
+
 
