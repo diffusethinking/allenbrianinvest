@@ -77,19 +77,9 @@ On-screen asides they kept: 「（样子）」「Dilute（稀释）」「（貌�
 
 `#565`–`#566` read together: 「往上走的概率要 / 大于往下走的概率」. The deleted 「低」 was the ASR error.
 
-## Ep3 lines that still disagree with the edits around them
+## Ep3 leftovers applied in `ep3.srt`
 
-- `#121` is still `founding fee`. Later cues say `funding fee`.
-- `#303` still says 十月份. `#305` is 十一月底, and `#922` is 11月7号.
-- `#705` is `1.0的NV`. Nearby multiples are mNAV.
-- `#735` MTR, `#868` MSR, `#950` MSR. The rest of the episode is MSTR.
-- `#739` 「不开版」. `#684` is already 「不开盘」.
-- `#873` still says `37000`. Surrounding bitcoin prices were rewritten as 万.
-- `#874` 「40块人风头了」 is still the raw line. Likely 「40块出头」.
-- `#878` is six 「一个」 in a row.
-- `#914` 「12月11月7号」. `#922` is 「11月7号」, and MSTR’s low in `#918` is 12月1号.
-- `#924` 「反而到创了新低」.
-- 200-month average is written three ways: 200月均线, 200月月线, 200月月均线.
+funding fee, 十一月份, mNAV, 不开盘, 3万7, 40块钱出头, 11月7号, 「反而倒是创了新低」, and the last two MSR cues. Leave the spoken 200月均线 / 200月月线 / 200月月均线 as said.
 
 ## Ep2 leftovers applied in `ep2.srt`
 
