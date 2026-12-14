@@ -240,7 +240,8 @@ WHISPER_INITIAL_PROMPT = (
     "牛市，熊市，Ben Cowen，Cathie Wood，木头姐，Fibonacci，"
     "宏观 macro，V反，收十字星，五年均线，Write-Ahead Logging WAL。"
     "四年周期，三年熊市一年牛市，CVDD，balance price，realized price，"
-    "Pi Cycle Bottom，死叉，BITBO，Magnificent 7，recession，Sahm Rule。"
+    "Pi Cycle Bottom，死叉，BITBO，Magnificent 7，recession，Sahm Rule，"
+    "MSTR，MicroStrategy，mNAV，MSCI，ProShares，ETF，永续合约，杠杆，funding rate。"
 )
 
 
@@ -248,6 +249,14 @@ def apply_glossary(text: str, rules: list[tuple[str, str]] | None = None) -> str
     rules = rules or CHANNEL_CORRECTIONS
     ordered = sorted(rules, key=lambda p: len(p[0]), reverse=True)
     for old, new in ordered:
-        if old:
+        if not old or old == new:
+            continue
+        # "大概是这个状" → "大概是这个状况" must not turn an existing 状况 into 状况况.
+        if old in new:
+            token = "\ue000"
+            text = text.replace(new, token)
+            text = text.replace(old, new)
+            text = text.replace(token, new)
+        else:
             text = text.replace(old, new)
     return text
