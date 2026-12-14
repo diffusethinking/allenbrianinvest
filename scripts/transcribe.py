@@ -8,6 +8,7 @@ Example:
 from __future__ import annotations
 
 import argparse
+import platform
 import subprocess
 import sys
 import tempfile
@@ -15,6 +16,15 @@ import wave
 from pathlib import Path
 
 import numpy as np
+
+
+def _cuda_available() -> bool:
+    try:
+        import ctranslate2
+
+        return bool(ctranslate2.get_cuda_device_count())
+    except Exception:
+        return False
 
 
 def format_timestamp(seconds: float) -> str:
@@ -98,8 +108,14 @@ def main() -> int:
     parser.add_argument(
         "--device",
         default="auto",
-        choices=("auto", "cpu", "cuda"),
-        help="Inference device (default: auto → cpu on Mac)",
+        choices=("auto", "cpu", "cuda", "mps"),
+        help="Inference device (default: auto → mps on Apple Silicon, else cpu)",
+    )
+    parser.add_argument(
+        "--condition-on-previous-text",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Feed prior text into next window (default: off; reduces repetition loops)",
     )
     parser.add_argument(
         "--compute-type",
@@ -135,11 +151,19 @@ def main() -> int:
 
     device = args.device
     if device == "auto":
-        device = "cpu"
+        if platform.machine() == "arm64" and platform.system() == "Darwin":
+            device = "mps"
+        elif _cuda_available():
+            device = "cuda"
+        else:
+            device = "cpu"
 
     compute_type = args.compute_type
     if compute_type == "default":
-        compute_type = "int8" if device == "cpu" else "float16"
+        if device == "cpu":
+            compute_type = "int8"
+        else:
+            compute_type = "float16"
 
     print(f"Loading model {args.model!r} ({device}, {compute_type})…", flush=True)
     model = WhisperModel(args.model, device=device, compute_type=compute_type)
@@ -155,10 +179,13 @@ def main() -> int:
             audio,
             language=language,
             initial_prompt=args.prompt,
+            condition_on_previous_text=args.condition_on_previous_text,
             vad_filter=True,
             vad_parameters=dict(min_silence_duration_ms=500),
             beam_size=5,
-            best_of=5,
+            compression_ratio_threshold=2.4,
+            log_prob_threshold=-1.0,
+            no_speech_threshold=0.6,
             temperature=0.0,
         )
 
