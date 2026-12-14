@@ -69,6 +69,28 @@ Whisper drops a zero or the 万 when reading chart levels. Do not auto-scale num
 
 英文口头禅按第一期留着：play out、hold、realized price、below、trigger、safe card、stored value assets.
 
+## Learned from ep3 (manual pass on `ep3.srt`)
+
+Whisper rarely writes the ticker **MSTR** on the first try. Heard as MICR, MSDR, MSCR, MSTL, MHDR, MHCR, MSDL, MNSTR, and once each MTR / MSR. Preferred products: **STRC / STRD / STRK**. Premium multiple is **mNAV** (heard as MAV, MV, NV, RNAV). Michael **Saylor**. 2x ETF issuer is **ProShares** (heard as Porsche). Fee 「千分之二来五」 is **千分之二点五**. Perp cost is **funding fee** (heard as founding fish / founding fee). 折价, not 拙价.
+
+On-screen asides they kept: 「（样子）」「Dilute（稀释）」「（貌似口误，低于1）」「noise （太多噪音）」「微布（？？）」.
+
+`#565`–`#566` read together: 「往上走的概率要 / 大于往下走的概率」. The deleted 「低」 was the ASR error.
+
+## Ep3 lines that still disagree with the edits around them
+
+- `#121` is still `founding fee`. Later cues say `funding fee`.
+- `#303` still says 十月份. `#305` is 十一月底, and `#922` is 11月7号.
+- `#705` is `1.0的NV`. Nearby multiples are mNAV.
+- `#735` MTR, `#868` MSR, `#950` MSR. The rest of the episode is MSTR.
+- `#739` 「不开版」. `#684` is already 「不开盘」.
+- `#873` still says `37000`. Surrounding bitcoin prices were rewritten as 万.
+- `#874` 「40块人风头了」 is still the raw line. Likely 「40块出头」.
+- `#878` is six 「一个」 in a row.
+- `#914` 「12月11月7号」. `#922` is 「11月7号」, and MSTR’s low in `#918` is 12月1号.
+- `#924` 「反而到创了新低」.
+- 200-month average is written three ways: 200月均线, 200月月线, 200月月均线.
+
 ## Ep2 leftovers applied in `ep2.srt`
 
 - `#11` keeps the aside 「（好像说反了）」: the line says 三年熊市一年牛市; Allen meant 三年牛市、一年熊市.

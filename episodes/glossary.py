@@ -231,6 +231,23 @@ CHANNEL_CORRECTIONS: list[tuple[str, str]] = [
     ("不要扫忙", "不要扫盲"),
     ("我就比较诺观讲", "我就比较乐观讲"),
     ("死差", "死叉"),
+    # Ep3 tickers and terms. Do not replace bare "MSR": it sits inside "MSTR".
+    ("MSTR被提出了MICI这个指数", "MSTR被剔出了MSCI这个指数"),
+    ("这个Porsche也有两倍的", "这个 ProShares 也有两倍的"),
+    ("千分之二来五", "千分之二点五"),
+    ("founding fish", "funding fee"),
+    ("founding fee", "funding fee"),
+    ("塞了是个骗子", "Saylor是个骗子"),
+    ("塞了曾经讲过", "Saylor曾经讲过"),
+    ("拙价", "折价"),
+    ("MNSTR", "MSTR"),
+    ("MSDL", "MSTR"),
+    ("MSDR", "MSTR"),
+    ("MSCR", "MSTR"),
+    ("MHDR", "MSTR"),
+    ("MHCR", "MSTR"),
+    ("MSTL", "MSTR"),
+    ("MICR", "MSTR"),
 ]
 
 WHISPER_INITIAL_PROMPT = (
@@ -241,7 +258,8 @@ WHISPER_INITIAL_PROMPT = (
     "宏观 macro，V反，收十字星，五年均线，Write-Ahead Logging WAL。"
     "四年周期，三年熊市一年牛市，CVDD，balance price，realized price，"
     "Pi Cycle Bottom，死叉，BITBO，Magnificent 7，recession，Sahm Rule，"
-    "MSTR，MicroStrategy，mNAV，MSCI，ProShares，ETF，永续合约，杠杆，funding rate。"
+    "MSTR，MicroStrategy，mNAV，MSCI，Saylor，STRC，STRK，STRD，"
+    "ProShares，FBTC，funding fee，折价，ETF，永续合约，杠杆。"
 )
 
 
