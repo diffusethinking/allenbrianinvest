@@ -1,2 +1,6 @@
 # macOS
 .DS_Store
+
+# Large media (keep locally; use YouTube or another host for sharing)
+*.mp4
+*.MP4
