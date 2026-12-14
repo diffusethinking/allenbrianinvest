@@ -35,3 +35,42 @@
 ## Ep1-only manual nuance
 
 Some lines are context-specific (exact chart levels, `786`→`6600`, play out, etc.). Prefer adding **phrase-level** rules, not single characters, to avoid breaking other episodes.
+
+## Learned from ep2 (manual pass on `ep2.srt`)
+
+Whisper drops a zero or the 万 when reading chart levels. Do not auto-scale numbers; check the chart. Examples from this episode: `4100`→4万1, `4800`→48000, `6800`→68000, `633`→6千3, `738,000`→38,000, `3438`→4万7、4万8, `5万亿`→5万1, `50915`→50995.
+
+| Heard as | They said |
+|----------|-----------|
+| 三天周期 / 四天周期 | **四年周期**（三年熊市，一年牛市） |
+| Meter / Lightyear | mid-term，mid-late year |
+| 3DD、一部分 CAD | **CVDD** |
+| balanced price | **balance price** |
+| Autumn / PySqBottom | Pi Cycle Bottom；price 信号是 **Bottom Price** |
+| 死差 | **死叉**（150D EMA） |
+| FTS | **FTX** |
+| 扫忙、闭幕、诺观、升跌、破误 | 扫盲、必摸、乐观、**深跌**、破过 |
+| 无尔 | work |
+| 漏 / 单独的「比」在谈底部时 | low / **底** |
+| reset、resetion、reciter | **recession** |
+| Boz、quad、GDP为复制 | bonds、quarter、GDP 为**负值** |
+| NVIDIA 7 Plus | **Magnificent 7** Plus |
+| 标普外、标股、W500 | 标普500；这一期「各国」实际是 **标普500个股** |
+| Ribbon / rebuy、10万元一磅、一颗牛排 | ribeye、10块钱一磅、一盒牛排 |
+| 天然气 | **切身体会** |
+| 30岁之前、20分出地 | **3月份**之前、2月份触底 |
+| 两个地方 | 两个礼拜 |
+| wire lag | very likely |
+| 每年出明天方式 | **美联储明天放水** |
+| 179年、在下面排了 | 179**天**、在下面**盘**了 |
+| 网站「比特币这个网站」 | **BITBO** |
+| count out（初稿猜错） | **count on** |
+| 萨姆法则 | **Sahm Rule**（Claudia Sahm；口播听起来像 Sam） |
+
+英文口头禅按第一期留着：play out、hold、realized price、below、trigger、safe card、stored value assets.
+
+## Ep2 leftovers applied in `ep2.srt`
+
+- `#11` keeps the aside 「（好像说反了）」: the line says 三年熊市一年牛市; Allen meant 三年牛市、一年熊市.
+- `#112` 闭幕 → 必摸. `#113`、`#116` CAD → CVDD. `#119` balanced price → balance price.
+- `#198` Bottum → Bottom. `#687`、`#689` 死差 → 死叉. `#189`–`#190` Work → work.

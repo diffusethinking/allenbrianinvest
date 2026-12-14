@@ -218,6 +218,19 @@ CHANNEL_CORRECTIONS: list[tuple[str, str]] = [
     ("玩k", "玩股"),
     ("暖心", "年迈"),
     ("他说跌到到1,300", "他说跌到 6,300"),
+    # Ep2 recurring (phrase-level; do not scale bare numbers)
+    ("PySqBottom", "Pi Cycle Bottom"),
+    ("Autumn Price", "Bottom Price"),
+    ("balanced price", "balance price"),
+    ("FTS爆雷", "FTX爆雷"),
+    ("四天周期", "四年周期"),
+    ("三天周期是三天熊市一年牛市", "四年周期是三年熊市一年牛市"),
+    ("比特币有三天周期", "比特币有四年周期"),
+    ("每个Meter每个Lightyear", "每个 mid-term 和 mid-late year"),
+    ("扫一下忙", "扫一下盲"),
+    ("不要扫忙", "不要扫盲"),
+    ("我就比较诺观讲", "我就比较乐观讲"),
+    ("死差", "死叉"),
 ]
 
 WHISPER_INITIAL_PROMPT = (
@@ -226,6 +239,8 @@ WHISPER_INITIAL_PROMPT = (
     "timing the market，buy the dip，pandemic，COVID，"
     "牛市，熊市，Ben Cowen，Cathie Wood，木头姐，Fibonacci，"
     "宏观 macro，V反，收十字星，五年均线，Write-Ahead Logging WAL。"
+    "四年周期，三年熊市一年牛市，CVDD，balance price，realized price，"
+    "Pi Cycle Bottom，死叉，BITBO，Magnificent 7，recession，Sahm Rule。"
 )
 
 
