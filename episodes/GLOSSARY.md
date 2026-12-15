@@ -77,6 +77,16 @@ On-screen asides they kept: 「（样子）」「Dilute（稀释）」「（貌�
 
 `#565`–`#566` read together: 「往上走的概率要 / 大于往下走的概率」. The deleted 「低」 was the ASR error.
 
+## Learned from ep4 (manual pass on `ep4.srt`)
+
+Topic words: **DXY** (Dixie), **gold / XAU**, **Santa Rally** (not Ready), **斐波那契** (飞波大气、菲布纳企业), **V反**, **RSI** (RA), **Ben Cowen** (Bankoan), **NVIDIA** (Amedia), gap edges **上沿 / 下半沿** (上半眼、下半眼). Candle: 大音线 → **大阴线**.
+
+Draft guesses the edit overrode: 「5到6300」 is **不到6300**, not 跌到. 「创底」 is **创顶**, not 创高. 「切不切900多人」 is **剩下**. 「各位树人」 is **个位数人**. 「最时间最大致」 is **时间最大值**. The broken 「基线」 lines are **7000**. One 「今天的BTC」 is **今天的DXY**.
+
+`#90`–`#91` and `#525` 「删掉」 stay: those are deleting a drawing. The other 「删」 lines are **Share**.
+
+Still open in the file: `#102` `89984 （？？）` beside MA400 at 6967. `#208` 「古怪 （？）」. `#319` `time market` (likely timing the market). `#801` 「一个是故事」.
+
 ## Ep3 leftovers applied in `ep3.srt`
 
 funding fee, 十一月份, mNAV, 不开盘, 3万7, 40块钱出头, 11月7号, 「反而倒是创了新低」, and the last two MSR cues. Leave the spoken 200月均线 / 200月月线 / 200月月均线 as said.

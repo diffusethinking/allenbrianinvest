@@ -255,6 +255,17 @@ CHANNEL_CORRECTIONS: list[tuple[str, str]] = [
     ("顶背力", "顶背离"),
     ("天使地利人和", "天时地利人和"),
     ("Dixie", "DXY"),
+    ("飞波大气", "斐波那契"),
+    ("菲布纳企业", "斐波那契"),
+    ("大音线", "大阴线"),
+    ("下半眼", "下半沿"),
+    ("微型反转", "V型反转"),
+    ("微反", "V反"),
+    ("Permanentable", "Permanent Bull"),
+    ("Bankoan", "Ben Cowen"),
+    ("Amedia", "NVIDIA"),
+    ("这个RA就没有", "这个RSI就没有"),
+    ("但是RA才", "但是RSI才"),
 ]
 
 WHISPER_INITIAL_PROMPT = (
@@ -266,7 +277,8 @@ WHISPER_INITIAL_PROMPT = (
     "四年周期，三年熊市一年牛市，CVDD，balance price，realized price，"
     "Pi Cycle Bottom，死叉，BITBO，Magnificent 7，recession，Sahm Rule，"
     "MSTR，MicroStrategy，mNAV，MSCI，Saylor，STRC，STRK，STRD，"
-    "ProShares，FBTC，funding fee，折价，ETF，永续合约，杠杆。"
+    "ProShares，FBTC，funding fee，折价，ETF，永续合约，杠杆，"
+    "DXY，XAU，gold，Santa Rally，斐波那契，RSI，MA400。"
 )
 
 
