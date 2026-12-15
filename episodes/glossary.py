@@ -248,6 +248,13 @@ CHANNEL_CORRECTIONS: list[tuple[str, str]] = [
     ("MHCR", "MSTR"),
     ("MSTL", "MSTR"),
     ("MICR", "MSTR"),
+    # Ep4
+    ("老韭菜们的投机日志", "老韭菜投机日记"),
+    ("Santa Ready", "Santa Rally"),
+    ("disclamer", "disclaimer"),
+    ("顶背力", "顶背离"),
+    ("天使地利人和", "天时地利人和"),
+    ("Dixie", "DXY"),
 ]
 
 WHISPER_INITIAL_PROMPT = (
