@@ -266,6 +266,23 @@ CHANNEL_CORRECTIONS: list[tuple[str, str]] = [
     ("Amedia", "NVIDIA"),
     ("这个RA就没有", "这个RSI就没有"),
     ("但是RA才", "但是RSI才"),
+    # Ep5. Do not map 三阶字 → 3400; that was a gold price in one cue.
+    ("narrative full of the price", "narrative follow the price"),
+    ("所有数学模型都有事象的一天", "所有数学模型都有失效的一天"),
+    ("非常底下反映", "非常提前反映"),
+    ("你看我给你足印", "你看我给你Zoom In"),
+    ("有点着火了是吧", "有点着魔了是吧"),
+    ("奔空了怎么看", "Ben Cowen怎么看"),
+    ("奔前两天的视频", "Ben前两天的视频"),
+    ("你看奔怎么看", "你看Ben怎么看"),
+    ("奔基本上是", "Ben基本上是"),
+    ("也是Bankoven的观点", "也是Ben Cowen的观点"),
+    ("Ben Coven", "Ben Cowen"),
+    ("一个quarter的复制", "一个quarter的负值"),
+    ("quarter gta付", "quarter GDP负"),
+    ("大违反", "大V反"),
+    ("复盔", "浮亏"),
+    ("10里1", "10比1"),
 ]
 
 WHISPER_INITIAL_PROMPT = (

@@ -77,6 +77,16 @@ On-screen asides they kept: 「（样子）」「Dilute（稀释）」「（貌�
 
 `#565`–`#566` read together: 「往上走的概率要 / 大于往下走的概率」. The deleted 「低」 was the ASR error.
 
+## Learned from ep5 (manual pass on `ep5.srt`)
+
+Gold times ten is the bitcoin comparison: 3700 → 3万7, a sweep to **3400** (heard as 三阶字, not 三角形) → 3万5、3万4. Fib level is **0.618** (heard as 0.018) and **0.786**. Chart marks in the February/June date loop are **低点**, including 「这个地点」.
+
+**Ben Cowen** (Bankoven, 奔空, 奔). **浮亏** (复盔), **all-in** (欧盈), **V反** (违反), **GDP负** (gta付), quarter **负值** (复制), **Zoom In** (足印), **着魔** (着火), 模型 **失效** (事象), narrative **follow** the price, **提前反映** (底下反映). 「留一期讲」, not 假/一些.
+
+`#3` keeps the aside 「57800(应该是口误）」. The parenthesis is an ASCII `(` and a fullwidth `）`.
+
+`#323` is still 「balance price一下」. `#329` and `#331` in the same stretch are 「以下」. `#321` is 「救火」; the cues around it say 「救场」.
+
 ## Learned from ep4 (manual pass on `ep4.srt`)
 
 Topic words: **DXY** (Dixie), **gold / XAU**, **Santa Rally** (not Ready), **斐波那契** (飞波大气、菲布纳企业), **V反**, **RSI** (RA), **Ben Cowen** (Bankoan), **NVIDIA** (Amedia), gap edges **上沿 / 下半沿** (上半眼、下半眼). Candle: 大音线 → **大阴线**.
